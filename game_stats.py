@@ -41,3 +41,9 @@ class GameStats:
         self.ships_left = self.settings.ship_limit
         self.score = 0
         self.level = 1
+        # 追踪每种能力被选中的次数
+        self.power_ups = {
+            "bullet_count": 0,
+            "bullet_pierce": 0,
+            "extra_bullet": 0,
+        }

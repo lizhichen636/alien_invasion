@@ -23,10 +23,29 @@ class Bullet(Sprite):
         self.image.fill(self.color)
         self.mask = pygame.mask.from_surface(self.image)
         
+        # 穿透次数：从设置中读取
+        self.pierce_remaining = self.settings.bullet_pierce_count
+        
+        # 额外子弹标记（不计入总数上限）
+        self.is_extra = False
+        
+        # 如果有穿透能力，改变子弹颜色以示区别
+        if self.pierce_remaining > 0:
+            self.color = self.settings.bullet_pierce_color
+            self.image.fill(self.color)
+            self.mask = pygame.mask.from_surface(self.image)
+        
     def update(self):
         """向上移动子弹"""
         self.y -= self.settings.bullet_speed
         self.rect.y = self.y
+    
+    def use_pierce(self):
+        """消耗一次穿透次数，返回 True 表示子弹应保留"""
+        if self.pierce_remaining > 0:
+            self.pierce_remaining -= 1
+            return True  # 这次碰撞消耗掉一次穿透，子弹保留
+        return False  # 无剩余穿透，子弹应消失
         
     def draw_bullet(self):
         """在屏幕上绘制子弹"""

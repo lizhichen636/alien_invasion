@@ -21,9 +21,9 @@ class Scoreboard:
         self.settings = ai_game.settings
         self.stats = ai_game.stats
 
-        self.text_color = (30, 30, 30)
+        self.text_color = self.settings.scoreboard_text_color
         default_font = pygame.font.get_default_font()
-        self.font = pygame.font.Font(default_font, 35)
+        self.font = pygame.font.Font(default_font, self.settings.scoreboard_font_size)
 
         self.prep_score()
         self.prep_high_score()
@@ -36,8 +36,8 @@ class Scoreboard:
         self.score_image = self.font.render(score_str, True,
             self.text_color, self.settings.bg_color)
         self.score_rect = self.score_image.get_rect()
-        self.score_rect.right = self.screen_rect.right - 20
-        self.score_rect.top = 20
+        self.score_rect.right = self.screen_rect.right - self.settings.scoreboard_margin_right
+        self.score_rect.top = self.settings.scoreboard_margin_top
 
     def prep_high_score(self):
         # 重新从本地读取最高分（确保最新）
@@ -60,14 +60,14 @@ class Scoreboard:
                 self.text_color, self.settings.bg_color)
         self.level_rect = self.level_image.get_rect()
         self.level_rect.right = self.score_rect.right
-        self.level_rect.top = self.score_rect.bottom + 10
+        self.level_rect.top = self.score_rect.bottom + self.settings.scoreboard_level_gap
 
     def prep_ships(self):
         self.ships = Group()
         for ship_number in range(self.stats.ships_left):
             ship = Ship(self.ai_game)
-            ship.rect.x = 10 + ship_number * ship.rect.width
-            ship.rect.y = 10
+            ship.rect.x = self.settings.scoreboard_ship_margin_left + ship_number * ship.rect.width
+            ship.rect.y = self.settings.scoreboard_ship_margin_top
             self.ships.add(ship)
 
     def show_score(self):

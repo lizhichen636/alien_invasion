@@ -9,10 +9,13 @@ class Button:
         self.screen_rect = self.screen.get_rect()
         
         #设置按钮的尺寸和其他属性
-        self.width, self.height = 200, 50
-        self.button_color = (200, 0, 0)
-        self.text_color = (255, 255, 255)
-        self.font = pygame.font.Font(pygame.font.get_default_font(), 44)
+        self.settings = ai_game.settings
+        self.width = self.settings.button_width
+        self.height = self.settings.button_height
+        self.button_color = self.settings.button_color
+        self.text_color = self.settings.button_text_color
+        self.font = pygame.font.Font(pygame.font.get_default_font(),
+                                     self.settings.button_font_size)
         
         #重建按钮的rect对象，并使其居中
         self.rect = pygame.Rect(0, 0, self.width, self.height)
